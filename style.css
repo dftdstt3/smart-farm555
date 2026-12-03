@@ -1,0 +1,51 @@
+/* ===== การ์ดและหัวข้อ ===== */
+.card {
+  min-width: 0;
+  padding: 20px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+  transition: box-shadow .15s;
+}
+.card:hover { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1); }
+.title { font-size: 14px; font-weight: 600; color: #111827; }
+
+/* ===== เมนู Sidebar ===== */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  color: #6B7280;
+  border-radius: 8px;
+  transition: background-color .15s;
+}
+.menu:hover { background: #F3F4F6; }
+.menu.active { background: #ECFDF5; color: #00A76F; font-weight: 600; }
+
+/* ===== ปุ่มและป้ายสถานะ ===== */
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  transition: background-color .15s;
+}
+.icon-btn:hover { background: #F3F4F6; }
+.badge { display: inline-block; padding: 2px 8px; font-size: 10px; font-weight: 600; border-radius: 6px; }
+.btn-dark {
+  padding: 6px 12px;
+  background: #111827;
+  color: #FFFFFF;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: opacity .15s;
+}
+.btn-dark:hover { opacity: .85; }
