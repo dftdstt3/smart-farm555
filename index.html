@@ -1,137 +1,94 @@
+
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IoT Hub · Rapeepatiot1</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- ไลบรารีจาก CDN (ต้องต่ออินเทอร์เน็ต) -->
-<script src="https://cdn.tailwindcss.com/3.4.16"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            text-align: center;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            padding: 25px;
+        }
+
+        nav {
+            background: #1e40af;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+
+        main {
+            padding: 60px 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
 </head>
-<body class="bg-[#F9FAFB] font-sans text-[12px] text-ink">
 
-<!-- ฉากหลังตอนเปิด drawer บนมือถือ -->
-<div id="overlay" class="fixed inset-0 z-20 hidden bg-black/30 lg:hidden"></div>
+<body>
 
-<!-- ========== Sidebar ========== -->
-<aside id="sidebar" class="fixed inset-y-0 left-0 z-30 flex w-40 -translate-x-full flex-col overflow-y-auto border-r border-line bg-white p-3 transition-transform duration-200 lg:translate-x-0">
-  <div class="mb-5 flex items-center gap-2 px-2">
-    <span class="grid h-7 w-7 place-items-center rounded-lg bg-primary text-white">◉</span>
-    <span class="text-[15px] font-bold">IoT Hub</span>
-  </div>
-  <nav id="nav" class="space-y-1"></nav>
-  <div class="mt-auto flex items-center gap-2 border-t border-line pt-3">
-    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#065F46] font-semibold text-white">A</span>
-    <div><p class="font-semibold">Ana</p><p class="text-[10px] text-faint" data-i18n="plan"></p></div>
-  </div>
-</aside>
+    <header>
+        <h1>Welcome to My Website</h1>
+        <p>A simple HTML homepage</p>
+    </header>
 
-<div id="main" class="transition-all duration-200 lg:pl-40">
-  <!-- ========== Topbar ========== -->
-  <header class="flex items-center gap-2 border-b border-line bg-white px-4 py-2.5">
-    <button id="toggleBtn" class="icon-btn" aria-label="Toggle sidebar">☰</button>
-    <input id="search" type="search" class="ml-auto min-w-0 max-w-[220px] flex-1 rounded-lg border border-line px-3 py-1.5 outline-none focus:border-primary">
-    <button id="langBtn" class="icon-btn font-semibold" aria-label="Language">EN</button>
-    <button class="icon-btn" aria-label="Theme">☼</button>
-    <button class="icon-btn" aria-label="Notifications">🔔<span class="absolute -right-1 -top-1 rounded-full bg-[#FF5630] px-1 text-[9px] font-bold text-white">3</span></button>
-    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#065F46] font-semibold text-white">A</span>
-  </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-  <!-- ========== เนื้อหา: กริด 12 คอลัมน์ ========== -->
-  <main class="grid grid-cols-1 gap-4 p-4 lg:grid-cols-12 lg:gap-5 lg:p-5">
+    <main id="home">
+        <h2>Hello World!</h2>
+        <p>This is my first simple website using HTML and CSS.</p>
 
-    <!-- 1) Banner + Tips -->
-    <section class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-gradient-to-r from-[#FDE8D7] to-[#D4F7DC] p-6 shadow-sm lg:col-span-8">
-      <div>
-        <h1 class="text-[18px] font-bold" data-i18n="hello"></h1>
-        <p class="mt-1 text-sub" data-i18n="overview"></p>
-      </div>
-      <button class="btn-dark" id="askBtn">✦ Ask AI</button>
-    </section>
-    <section class="card lg:col-span-4">
-      <div class="flex items-center justify-between">
-        <h2 class="title" data-i18n="tipsTitle"></h2>
-        <div class="flex gap-1">
-          <button class="icon-btn" id="tipPrev" aria-label="Previous">&lt;</button>
-          <button class="icon-btn" id="tipNext" aria-label="Next">&gt;</button>
-        </div>
-      </div>
-      <p id="tipText" class="mt-3 text-sub"></p>
-    </section>
+        <button onclick="alert('Hello! Welcome to my website!')">
+            Click Me
+        </button>
+    </main>
 
-    <!-- 2) KPI -->
-    <section id="kpis" class="grid grid-cols-1 gap-4 md:grid-cols-3 lg:col-span-12 lg:gap-5"></section>
+    <footer id="contact">
+        <p>&copy; 2026 My Website. All rights reserved.</p>
+    </footer>
 
-    <!-- ค่าจริงจาก Blynk -->
-    <section class="card flex flex-wrap items-center gap-x-8 gap-y-3 lg:col-span-12">
-      <div>
-        <h2 class="title">Blynk Live · V6</h2>
-        <p id="blynkStatus" class="text-faint"></p>
-      </div>
-      <p id="liveValue" class="text-[24px] font-bold text-primary">--</p>
-      <span id="hwBadge" class="badge bg-gray-100 text-sub">--</span>
-      <div class="ml-auto flex items-center gap-2">
-        <span class="text-sub" data-i18n="sendV0"></span>
-        <button class="btn-dark" data-v0="1">ON (1)</button>
-        <button class="rounded-md border border-line px-3 py-1.5 font-medium hover:bg-gray-100" data-v0="0">OFF (0)</button>
-        <span id="sendStatus" class="text-faint"></span>
-      </div>
-    </section>
-
-    <!-- 3) กราฟพื้นที่ -->
-    <section class="card lg:col-span-8">
-      <h2 class="title">Sensor Data Trends</h2>
-      <div class="my-3 flex flex-wrap gap-3">
-        <div class="rounded-lg border border-line px-4 py-2"><p class="text-sub"><span class="text-primary">●</span> Avg Temperature</p><p class="text-[20px] font-bold">28.4 °C</p></div>
-        <div class="rounded-lg border border-line px-4 py-2"><p class="text-sub"><span class="text-[#F59E0B]">●</span> Avg Humidity</p><p class="text-[20px] font-bold">64.2 %</p></div>
-      </div>
-      <div class="relative h-56"><canvas id="trendChart"></canvas></div>
-    </section>
-
-    <!-- 4) โดนัท -->
-    <section class="card lg:col-span-4">
-      <h2 class="title">Devices by Type</h2>
-      <div class="relative my-3 h-48"><canvas id="typeChart"></canvas></div>
-      <ul id="typeLegend" class="space-y-1.5"></ul>
-    </section>
-
-    <!-- 5) ตาราง -->
-    <section class="card lg:col-span-8">
-      <h2 class="title mb-3">Recent Device Events</h2>
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[520px] text-left">
-          <thead class="bg-gray-100 text-slate-500">
-            <tr><th class="p-2">Device ID</th><th class="p-2">Value</th><th class="p-2">Protocol</th><th class="p-2">Last Seen</th><th class="p-2">Status</th><th class="p-2">Actions</th></tr>
-          </thead>
-          <tbody id="events"></tbody>
-        </table>
-      </div>
-      <p id="detail" class="mt-2 text-sub"></p>
-    </section>
-
-    <!-- 6) แผนที่ -->
-    <section class="card lg:col-span-4">
-      <h2 class="title">Devices by Location</h2>
-      <svg id="map" viewBox="0 0 320 170" class="my-3 w-full"></svg>
-      <ul id="locations" class="space-y-3"></ul>
-    </section>
-
-    <!-- 7) แถวล่าง -->
-    <section class="card lg:col-span-6">
-      <h2 class="title mb-3">Devices by Status</h2>
-      <ul id="statusList" class="space-y-3"></ul>
-    </section>
-    <section class="card lg:col-span-6">
-      <h2 class="title mb-3">Top Active Sensors</h2>
-      <ul id="topList" class="space-y-3"></ul>
-    </section>
-  </main>
-</div>
-
-<script src="script.js"></script>
 </body>
 </html>
